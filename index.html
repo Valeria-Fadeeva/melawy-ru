@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Melawy Linux — Дистрибутив на базе Arch Linux</title>
+  <meta name="description" content="Melawy Linux — производительный дистрибутив на базе Arch Linux с оптимизированным ядром Xanmod, KDE Plasma Wayland, Btrfs + Snapper и окружением для разработки и локального ИИ.">
+  <link rel="icon" type="image/svg+xml" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <img src="logo.svg" alt="Melawy Linux" class="brand-logo" onerror="this.style.display='none'">
+        <span class="brand-dot"></span>
+        <span>Melawy Linux</span>
+      </a>
+      <nav class="nav-links" aria-label="Навигация">
+        <a href="#features" data-i18n="nav_features">Архитектура</a>
+        <a href="#editions" data-i18n="nav_editions">Редакции</a>
+        <a href="#download" data-i18n="nav_download">Скачать</a>
+        <a href="#verify" data-i18n="nav_verify">Проверка PGP</a>
+      </nav>
+      <div class="header-controls">
+        <div class="lang-switcher" role="group" aria-label="Язык">
+          <button type="button" data-lang-val="ru" class="active">RU</button>
+          <button type="button" data-lang-val="en">EN</button>
+        </div>
+        <div class="theme-switcher" role="group" aria-label="Тема оформления">
+          <button type="button" data-theme-val="light">Light</button>
+          <button type="button" data-theme-val="dark" class="active">Dark</button>
+          <button type="button" data-theme-val="auto">Auto</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="hero-content">
+        <div class="status-badge">
+          <span class="pulse"></span>
+          <span data-i18n="hero_badge">Melawy Linux • Arch-Based Rolling Release</span>
+        </div>
+        <h1>Melawy Linux</h1>
+        <p class="hero-tag">&lt;Arch Linux • Xanmod Kernel • KDE Wayland • Btrfs + Snapper /&gt;</p>
+        <p class="hero-lead" data-i18n="hero_lead">
+          Дериватив Arch Linux по принципу «установил и работай». Оптимизированное ядро Xanmod с поддержкой Waydroid, модульный Dracut с UKIFY и Secure Boot, снапшоты Btrfs + Snapper и готовая среда для разработки и локальных нейросетей.
+        </p>
+        <div class="hero-actions">
+          <a href="#download" class="btn btn-primary" data-i18n="btn_download">Скачать LiveISO →</a>
+          <a href="https://github.com/Melawy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub →</a>
+          <a href="#editions" class="btn btn-secondary" data-i18n="btn_support">Pro →</a>
+        </div>
+        <div class="hero-meta">
+          <span>⚙ Kernel: linux-xanmod-anbox</span>
+          <span>🛡 LUKS2 + Secure Boot + TPM</span>
+          <span>📸 Btrfs + Snapper</span>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="distro-card-preview">
+          <div class="terminal-bar">
+            <span></span><span></span><span></span>
+            <small>liveuser@melawy-linux</small>
+          </div>
+          <pre class="terminal-body"><code><span class="t-accent">OS:</span> Melawy Linux x86_64
+<span class="t-accent">Base:</span> Arch Linux (Rolling)
+<span class="t-accent">Kernel:</span> linux-xanmod-anbox
+<span class="t-accent">Boot:</span> rEFInd / Dracut-UKIFY
+<span class="t-accent">FS:</span> Btrfs + Snapper
+<span class="t-accent">DE:</span> KDE Plasma (Wayland)
+<span class="t-accent">Pkg:</span> pacman / pamac
+<span class="t-accent">Login:</span> liveuser / 123</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section container">
+      <div class="section-header">
+        <span class="section-num">01.</span>
+        <h2 data-i18n="sec_features">Архитектура системы</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3 data-i18n="feat1_title">Ядро и производительность</h3>
+          <p class="card-subtitle">Xanmod + Anbox / Waydroid</p>
+          <ul>
+            <li data-i18n="feat1_1">Сборка с LLVM ThinLTO, планировщиком sched_ext (SCX) и TCP BBRv3.</li>
+            <li data-i18n="feat1_2">Встроенный модуль binder_linux для запуска Android-приложений через Waydroid.</li>
+            <li data-i18n="feat1_3">Оптимизации под современное железо AMD (3D V-Cache, ROCm) и NVIDIA.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="feat2_title">Загрузка и безопасность</h3>
+          <p class="card-subtitle">Dracut, UKIFY, Secure Boot &amp; Snapper</p>
+          <ul>
+            <li data-i18n="feat2_1">Установщик Calamares с выбором загрузчика (rEFInd, systemd-boot, GRUB2).</li>
+            <li data-i18n="feat2_2">Шифрование дисковых разделов LUKS2 (Argon2id) и подпись образов под Secure Boot.</li>
+            <li data-i18n="feat2_3">Автоматические снапшоты файловой системы Btrfs через Snapper для мгновенного отката.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="feat3_title">Чистая база Arch Linux</h3>
+          <p class="card-subtitle">Unix-way и управляемые пакеты</p>
+          <ul>
+            <li data-i18n="feat3_1">Собственные репозитории пакетов без навязанных утилит других дистрибутивов.</li>
+            <li data-i18n="feat3_2">Единый визуальный стиль для rEFInd, Plymouth, SDDM и KDE Plasma.</li>
+            <li data-i18n="feat3_3">Графический менеджер пакетов Pamac и автообновление зеркал через Rate-Mirrors.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="editions" class="section container">
+      <div class="section-header">
+        <span class="section-num">02.</span>
+        <h2 data-i18n="sec_editions">Две редакции сборки</h2>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="card-tag" data-i18n="ed1_tag">Бесплатно • Для повседневных задач</div>
+          <h3>Base System Build</h3>
+          <p class="card-desc" data-i18n="ed1_desc">
+            Лёгкая, полностью настроенная система для дома и офиса без лишних инструментов разработки.
+          </p>
+          <ul>
+            <li data-i18n="ed1_1">KDE Plasma Wayland, PipeWire, Firefox, Telegram, LibreOffice.</li>
+            <li data-i18n="ed1_2">Графика и медиа: GIMP, Inkscape, Krita, OBS Studio, VLC, MPV, Audacity.</li>
+            <li data-i18n="ed1_3">Поддержка принтеров, Btrfs + Snapper, Pamac и апплет обновлений.</li>
+          </ul>
+          <div class="card-footer-action">
+            <a href="#download" class="btn btn-secondary" data-i18n="ed1_btn">Перейти к загрузке →</a>
+          </div>
+        </article>
+
+        <article class="card featured-border">
+          <div class="card-tag accent" data-i18n="ed2_tag">Платно • Для разработки и локального ИИ</div>
+          <h3>Developer &amp; AI Edition</h3>
+          <p class="card-desc" data-i18n="ed2_desc">
+            Максимальная рабочая станция «из коробки» с поддержкой сохранения сессии LiveISO на раздел data_flash.
+          </p>
+          <ul>
+            <li data-i18n="ed2_1">Языки и SDK: Rust, Python (uv, FastAPI), C/C++, Go, Kotlin, Flutter, Android SDK/NDK.</li>
+            <li data-i18n="ed2_2">IDE и инструменты: Zed, VS Code, IntelliJ IDEA CE, Android Studio, Git, Docker, KVM/QEMU.</li>
+            <li data-i18n="ed2_3">Окружение под локальные LLM, Waydroid, DBeaver, SQLiteBrowser и поддержка сканеров.</li>
+          </ul>
+          <div class="card-footer-action">
+            <a href="https://t.me/Melawy_Linux" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="ed2_btn">Получить доступ через Tribute →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="download" class="section container">
+      <div class="section-header">
+        <span class="section-num">03.</span>
+        <h2 data-i18n="sec_download">Системные требования и зеркала</h2>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-tag" data-i18n="req_min">Минимальные</div>
+          <h3>4 GB RAM • 150 GB</h3>
+          <ul>
+            <li>EFI: 4 GB • Boot: 10 GB</li>
+            <li data-i18n="req_sys">Система (Btrfs): 100 GB</li>
+            <li data-i18n="req_swap0">Swap: 0 GB (без гибернации)</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-tag" data-i18n="req_rec">Рекомендуемые</div>
+          <h3>8 GB RAM • 200+ GB</h3>
+          <ul>
+            <li>EFI: 4 GB • Boot: 10 GB</li>
+            <li data-i18n="req_sys">Система (Btrfs): 100 GB</li>
+            <li>Swap: 8+ GB</li>
+          </ul>
+        </article>
+
+        <article class="card featured-border">
+          <div class="card-tag accent" data-i18n="req_opt">Оптимальные (Dev / AI)</div>
+          <h3>16+ GB RAM • 1 TB+</h3>
+          <ul>
+            <li>EFI: 4 GB • Boot: 10 GB</li>
+            <li data-i18n="req_sys">Система (Btrfs): 100 GB</li>
+            <li>Swap: 16+ GB</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="mirrors-bar">
+        <div class="mirrors-info">
+          <strong data-i18n="mirrors_title">Зеркала загрузки LiveISO (логин: liveuser, пароль: 123)</strong>
+          <p data-i18n="mirrors_sub">После загрузки обязательно проверьте контрольную сумму и PGP-подпись образа.</p>
+        </div>
+        <div class="mirrors-links">
+          <a href="https://sourceforge.net/projects/melawy-linux/files/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">SourceForge</a>
+          <a href="https://fosstorrents.com/distributions/melawy-linux/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">FossTorrents</a>
+          <a href="https://github.com/Melawy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub Releases</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="verify" class="section container">
+      <div class="section-header">
+        <span class="section-num">04.</span>
+        <h2 data-i18n="sec_verify">Верификация ISO и PGP-ключи</h2>
+      </div>
+      <div class="card">
+        <p class="card-desc" data-i18n="verify_desc">
+          Все официальные образы Melawy Linux подписаны ключами автора (Valeria Fadeeva &lt;valeria@fadeeva.me&gt;). Для проверки выполните <code>bash ./verify.sh</code> в папке с образом после импорта ключей:
+        </p>
+        <div class="code-box">
+          <button type="button" class="copy-btn" id="copyPgpBtn" data-i18n="btn_copy">Копировать</button>
+          <pre id="pgpCommands"><code>sudo pacman-key --recv-keys BC8B600E8DDA1F4CB77B10D2BA803A261A5EE6B8 --keyserver hkps://keys.openpgp.org
+sudo pacman-key --lsign-key BC8B600E8DDA1F4CB77B10D2BA803A261A5EE6B8
+sudo pacman-key --recv-keys B175815513971572FE7B1557CEC07AC8FF64DA4B --keyserver hkps://keys.openpgp.org
+sudo pacman-key --lsign-key B175815513971572FE7B1557CEC07AC8FF64DA4B</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="community" class="section container">
+      <div class="cta-box">
+        <span class="section-num">05.</span>
+        <h2 data-i18n="sec_comm">Сообщество, обновления и автор</h2>
+        <p class="cta-text" data-i18n="comm_text">
+          Следите за выходом сборок Melawy Linux в Telegram-канале, задавайте вопросы в чате сообщества или загляните на страницу автора.
+        </p>
+        <div class="hero-actions" style="justify-content: center; margin-bottom: 0;">
+          <a href="https://t.me/Melawy_Linux" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Telegram →</a>
+          <a href="https://github.com/Melawy" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub →</a>
+          <a href="https://fadeeva.me" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-i18n="btn_author">Об авторе (fadeeva.me) →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Melawy Linux</strong>
+        <p class="footer-sub" data-i18n="footer_sub">Открытый дистрибутив на базе Arch Linux • Автор: Валерия Фадеева</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://fadeeva.me" target="_blank" rel="noopener noreferrer">fadeeva.me</a>
+        <a href="https://github.com/Melawy" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://t.me/Melawy_Linux" target="_blank" rel="noopener noreferrer">Telegram</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2022–2027 Melawy Linux (Valeria Fadeeva). All rights reserved.</span>
+      <span>Linux® is the registered trademark of Linus Torvalds in the U.S. and other countries. Arch Linux™ is a trademark of Judd Vinet and Aaron Griffin.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
